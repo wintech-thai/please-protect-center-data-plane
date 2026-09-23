@@ -1,6 +1,6 @@
 image:
-  name: asia-southeast1-docker.pkg.dev/its-artifact-commons/please-protect/please-protect-jobs
-  tag: v0.0.14
+  name: pjamenaja/please-protect-jobs
+  tag: v0.0.24
 
 configs: {}
 replica: 1
