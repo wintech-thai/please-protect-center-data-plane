@@ -1,0 +1,7 @@
+apiVersion: v2
+name: helm-please-access-radius
+version: 1.0.0
+appVersion: 1.0.0
+description: FreeRadius PoC for Please Access — RadSec/mTLS auth proxied to onix API
+
+dependencies: []

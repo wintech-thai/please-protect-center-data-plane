@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.nameOverride }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.nameOverride }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.nameOverride }}
+    spec:
+      containers:
+        - name: freeradius
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - name: radsec
+              containerPort: {{ .Values.radsec.port }}
+              protocol: TCP
+          env:
+            - name: RADSEC_PORT
+              value: "{{ .Values.radsec.port }}"
+            - name: REST_AUTH_URL
+              value: "{{ .Values.restAuthUrl }}"
+            - name: RADIUS_LOG_LEVEL
+              value: "{{ .Values.logLevel | default "info" }}"
+          volumeMounts:
+            - name: tls-secret
+              mountPath: /etc/raddb/certs/please-access/server.key
+              subPath: server.key
+              readOnly: true
+            - name: public-certs
+              mountPath: /etc/raddb/certs/please-access/server.pem
+              subPath: server.pem
+              readOnly: true
+            - name: public-certs
+              mountPath: /etc/raddb/certs/please-access/nas-ca.pem
+              subPath: nas-ca.pem
+              readOnly: true
+          resources:
+{{ toYaml .Values.resources | indent 12 }}
+      volumes:
+        # Private key — manually created via kubectl (see generate-certs.sh),
+        # not managed by ExternalSecrets yet for this PoC round.
+        - name: tls-secret
+          secret:
+            secretName: please-access-radius-tls
+        # Public certs (server.pem, CA certs) — safe to keep in git.
+        - name: public-certs
+          configMap:
+            name: {{ .Values.nameOverride }}-certs

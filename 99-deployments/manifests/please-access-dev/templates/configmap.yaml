@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.nameOverride }}-certs
+data:
+  server.pem: |
+{{ .Files.Get "certs/server.pem" | indent 4 }}
+  nas-ca.pem: |
+{{ .Files.Get "certs/nas-ca.pem" | indent 4 }}
+  radius-ca.pem: |
+{{ .Files.Get "certs/radius-ca.pem" | indent 4 }}
+  root-ca.pem: |
+{{ .Files.Get "certs/root-ca.pem" | indent 4 }}

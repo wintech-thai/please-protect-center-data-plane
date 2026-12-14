@@ -1,0 +1,27 @@
+nameOverride: please-access-radius
+
+image:
+  repository: pjamenaja/please-access-radius
+  tag: "develop-latest"
+
+radsec:
+  port: 2083
+  # NodePort for RadSec on wtt-03 (192.168.1.13) — PLACEHOLDER, confirm this
+  # isn't already used by another service before first deploy
+  # (kubectl get svc -A --field-selector spec.type=NodePort).
+  nodePort: 30920
+
+# onix API's public Radius stub endpoint (dev). Public ingress URL, not an
+# in-cluster service DNS name, since FreeRadius runs in its own namespace
+# (please-protect-radius-dev) separate from please-access-api's namespace.
+restAuthUrl: "https://api-dev.please-access.com/public-api/Radius/action/Authenticate"
+
+logLevel: info
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi

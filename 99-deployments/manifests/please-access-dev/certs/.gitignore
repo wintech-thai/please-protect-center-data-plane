@@ -1,0 +1,3 @@
+# Private keys must never be committed — only the matching .pem certs
+# (consumed by configmap.yaml) belong in git.
+*.key
