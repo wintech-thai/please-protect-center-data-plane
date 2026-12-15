@@ -2,7 +2,7 @@ nameOverride: please-access-radius
 
 image:
   repository: pjamenaja/please-access-radius
-  tag: "develop-latest"
+  tag: "develop-550a045"
 
 radsec:
   port: 2083
