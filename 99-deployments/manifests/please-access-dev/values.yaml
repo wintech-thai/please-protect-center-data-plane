@@ -24,3 +24,28 @@ resources:
   limits:
     cpu: 300m
     memory: 256Mi
+
+# Optional web RADIUS test client (spec item 4.c) — so non-technical testers
+# can send a test Access-Request via a browser instead of the CLI/RadSec
+# tooling used to validate this PoC.
+tool:
+  image:
+    repository: pjamenaja/please-access-radius-tool
+    # PLACEHOLDER — CI doesn't push a "latest" tag on branch pushes (only on
+    # semver tag pushes). Update this to the real develop-<shorthash> tag
+    # Docker Hub shows after the first CI build, same mistake as the
+    # please-access-radius image tag earlier.
+    tag: "develop-latest"
+  # NodePort for the test tool's web UI on wtt-03 (192.168.1.13) — confirm
+  # unused before first deploy (kubectl get svc -A --field-selector spec.type=NodePort).
+  nodePort: 30922
+  # Must match the please-access-radius server cert's CN, since we connect
+  # by in-cluster Service name, not the hostname in the cert.
+  tlsServerName: "radius-dev.please-access.com"
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

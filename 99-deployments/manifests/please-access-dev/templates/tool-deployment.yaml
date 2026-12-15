@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.nameOverride }}-tool
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.nameOverride }}-tool
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.nameOverride }}-tool
+    spec:
+      containers:
+        - name: radius-test-client
+          image: "{{ .Values.tool.image.repository }}:{{ .Values.tool.image.tag }}"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: RADIUS_HOST
+              value: "{{ .Values.nameOverride }}"
+            - name: RADIUS_PORT
+              value: "{{ .Values.radsec.port }}"
+            - name: RADIUS_TLS_SERVER_NAME
+              value: "{{ .Values.tool.tlsServerName }}"
+          volumeMounts:
+            - name: test-client-key
+              mountPath: /certs/client.key
+              subPath: client.key
+              readOnly: true
+            - name: public-certs
+              mountPath: /certs/client.pem
+              subPath: client.pem
+              readOnly: true
+            - name: public-certs
+              mountPath: /certs/verify-chain.pem
+              subPath: verify-chain.pem
+              readOnly: true
+          resources:
+{{ toYaml .Values.tool.resources | indent 12 }}
+      volumes:
+        # Test client private key — manually created via kubectl, same pattern
+        # as please-access-radius-tls (see generate-certs.sh). This is only
+        # the throwaway test client cert, not a real NAS/Mikrotik key.
+        - name: test-client-key
+          secret:
+            secretName: please-access-radius-test-client-tls
+        - name: public-certs
+          configMap:
+            name: {{ .Values.nameOverride }}-certs

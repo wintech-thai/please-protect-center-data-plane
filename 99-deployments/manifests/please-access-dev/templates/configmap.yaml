@@ -11,3 +11,7 @@ data:
 {{ .Files.Get "certs/radius-ca.pem" | indent 4 }}
   root-ca.pem: |
 {{ .Files.Get "certs/root-ca.pem" | indent 4 }}
+  verify-chain.pem: |
+{{ .Files.Get "certs/verify-chain.pem" | indent 4 }}
+  client.pem: |
+{{ .Files.Get "certs/client.pem" | indent 4 }}
