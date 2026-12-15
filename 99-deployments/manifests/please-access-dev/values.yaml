@@ -6,10 +6,9 @@ image:
 
 radsec:
   port: 2083
-  # NodePort for RadSec on wtt-03 (192.168.1.13) — PLACEHOLDER, confirm this
-  # isn't already used by another service before first deploy
-  # (kubectl get svc -A --field-selector spec.type=NodePort).
-  nodePort: 30920
+  # NodePort for RadSec on wtt-03 (192.168.1.13). 30920 was already taken by
+  # elasticsearch's es-pp-es-http-nodeport — confirmed 30921 is free.
+  nodePort: 30921
 
 # onix API's public Radius stub endpoint (dev). Public ingress URL, not an
 # in-cluster service DNS name, since FreeRadius runs in its own namespace
