@@ -2,7 +2,7 @@ nameOverride: please-access-radius
 
 image:
   repository: pjamenaja/please-access-radius
-  tag: "develop-550a045"
+  tag: "develop-a55e0d9"
 
 radsec:
   port: 2083
@@ -31,11 +31,7 @@ resources:
 tool:
   image:
     repository: pjamenaja/please-access-radius-tool
-    # PLACEHOLDER — CI doesn't push a "latest" tag on branch pushes (only on
-    # semver tag pushes). Update this to the real develop-<shorthash> tag
-    # Docker Hub shows after the first CI build, same mistake as the
-    # please-access-radius image tag earlier.
-    tag: "develop-latest"
+    tag: "develop-a55e0d9"
   # NodePort for the test tool's web UI on wtt-03 (192.168.1.13) — confirm
   # unused before first deploy (kubectl get svc -A --field-selector spec.type=NodePort).
   nodePort: 30922
