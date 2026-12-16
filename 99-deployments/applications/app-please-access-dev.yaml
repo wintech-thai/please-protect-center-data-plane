@@ -19,7 +19,7 @@ spec:
         path: '99-deployments/manifests/please-access-dev'
       destination:
         name: in-cluster
-        namespace: please-protect-radius-dev
+        namespace: please-access-radius-dev
       syncPolicy:
         automated:
           selfHeal: true

@@ -12,7 +12,7 @@ radsec:
 
 # onix API's public Radius stub endpoint (dev). Public ingress URL, not an
 # in-cluster service DNS name, since FreeRadius runs in its own namespace
-# (please-protect-radius-dev) separate from please-access-api's namespace.
+# (please-access-radius-dev) separate from please-access-api's namespace.
 restAuthUrl: "https://api-dev.please-access.com/public-api/Radius/action/Authenticate"
 
 logLevel: info
