@@ -31,7 +31,7 @@ resources:
 tool:
   image:
     repository: pjamenaja/please-access-radius-tool
-    tag: "develop-9cfe276"
+    tag: "develop-ca8a73d"
   # NodePort for the test tool's web UI on wtt-03 (192.168.1.13) — confirm
   # unused before first deploy (kubectl get svc -A --field-selector spec.type=NodePort).
   nodePort: 30922
